@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+set -euo pipefail
+wall_dir="${XDG_PICTURES_DIR:-$HOME/Pictures}/Wallpapers"
+
+if ! command -v awww >/dev/null 2>&1 || ! command -v awww-daemon >/dev/null 2>&1; then
+  notify-send 'Wallpaper picker' 'Install awww to apply wallpapers.' 2>/dev/null || true
+  exit 1
+fi
+
+if ! pgrep -x awww-daemon >/dev/null 2>&1; then
+  awww-daemon >/dev/null 2>&1 &
+  for _ in {1..20}; do
+    pgrep -x awww-daemon >/dev/null 2>&1 && break
+    sleep 0.1
+  done
+fi
+
+mapfile -d '' images < <(find "$wall_dir" -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' -o -iname '*.bmp' \) -print0 | sort -z)
+((${#images[@]})) || { notify-send 'Wallpaper picker' "No images found in $wall_dir" 2>/dev/null || true; exit 1; }
+items=$(mktemp)
+trap 'rm -f "$items"' EXIT
+for image in "${images[@]}"; do
+  printf '%s\0icon\x1f%s\n' "${image##*/}" "$image" >> "$items"
+done
+choice=$(rofi -dmenu -i -show-icons -p 'Wallpaper' \
+  -theme-str 'window {location: center; width: 50%; height: 50%;}' \
+  -theme-str 'listview {columns: 3; lines: 3; fixed-height: true; spacing: 12px;}' \
+  -theme-str 'element {orientation: vertical; padding: 8px;}' \
+  -theme-str 'element-icon {size: 15em; horizontal-align: 0.5;}' \
+  -theme-str 'element-text {horizontal-align: 0.5;}' < "$items" || true)
+[[ -n "$choice" ]] || exit 0
+for image in "${images[@]}"; do
+  if [[ "${image##*/}" == "$choice" ]]; then
+    awww img "$image" --transition-type random --transition-duration 2 --transition-fps 60
+    exit
+  fi
+done
