@@ -62,6 +62,7 @@ hl.env("HYPRCURSOR_SIZE", "24")
 -- Start the Quickshell panel when the package is installed.
 hl.on("hyprland.start", function()
 	hl.exec_cmd("pgrep -x awww-daemon >/dev/null || (awww-daemon >/dev/null 2>&1 &)")
+	hl.exec_cmd("pgrep -x flameshot >/dev/null || (flameshot >/dev/null 2>&1 &)")
 	hl.exec_cmd("qs --no-duplicate -c main")
 end)
 
