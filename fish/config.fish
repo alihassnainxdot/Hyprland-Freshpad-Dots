@@ -12,14 +12,14 @@ if set -q KITTY_WINDOW_ID
     end
 end
 
-# Kitty-colored username and directory blocks with a powerline chevron edge.
+# Kitty-colored username and directory blocks with a font-safe > separator.
 function fish_prompt
     set_color --bold brwhite --background cyan
     printf ' %s ' (whoami)
 
-    # The chevron joins the cyan user block to the muted directory block.
-    set_color cyan --background brblack
-    printf ''
+    # Use a normal ASCII character so Kitty does not need a powerline font.
+    set_color --bold cyan --background brblack
+    printf ' >'
     set_color --bold brwhite --background brblack
     printf ' %s ' (prompt_pwd)
     set_color normal
