@@ -4,7 +4,7 @@ This folder collects the rice changes from the earlier chats in one installable 
 
 ## Included settings
 
-- Hyprland Lua startup for awww-daemon and Quickshell; current gaps are 4 inner / 6 outer; sharp corners and transparent active/inactive border colors.
+- Hyprland Lua startup for awww-daemon, the Flameshot tray daemon, and Quickshell; current gaps are 4 inner / 6 outer; sharp corners and transparent active/inactive border colors.
 - Workspace switching (Super+number) uses 600ms slide transitions with easeOutQuint easing.
 - Tiled window movement and resize use the slide animation, and the focus-change fade is disabled. Super+Shift+D sets the focused window to floating, sizes it to 40% of the active monitor in each dimension, and centers it.
 - Quickshell Sway-style compact top bar, live workspaces, existing status scripts, system tray, battery percentage, and “Charging” only while charging.
