@@ -9,6 +9,7 @@ This folder collects the rice changes from the earlier chats in one installable 
 - Tiled window movement and resize use the slide animation, and the focus-change fade is disabled. Super+Shift+D sets the focused window to floating, sizes it to 40% of the active monitor in each dimension, and centers it.
 - Quickshell Sway-style compact top bar, live workspaces, existing status scripts, system tray, battery percentage, and “Charging” only while charging.
 - Rofi wallpaper picker centered at 50% width and height, 3×3 grid, 15em previews, random transitions.
+- Rofi clipboard history menu on Super+Shift+V, using cliphist for text and image entries and the same Rofi theme as drun.
 - awww transition rate set to 60 FPS (awww defaults to 30 FPS). Keep this at or above the monitor refresh rate for smoother animation.
 - Kitty background opacity 0.85.
 - Fish greeting override: Fastfetch is suppressed only inside Kitty.
@@ -52,6 +53,6 @@ Changed files found during restore are preserved under .backups/restore-rescue-*
 
 ## Dependencies and notes
 
-Install the packages separately: Hyprland, Quickshell, awww, Rofi, Fastfetch, Kitty, and Fish. The wallpaper selector expects wallpapers in `$XDG_PICTURES_DIR/Wallpapers` or `~/Pictures/Wallpapers`. Bar status scripts may also need xinput, curl, jq, checkupdates, and paru.
+Install the packages separately: Hyprland, Quickshell, awww, Rofi, cliphist, wl-clipboard, Fastfetch, Kitty, and Fish. On Arch, install the clipboard tools with `sudo pacman -S cliphist wl-clipboard`. The wallpaper selector expects wallpapers in `$XDG_PICTURES_DIR/Wallpapers` or `~/Pictures/Wallpapers`. Bar status scripts may also need xinput, curl, jq, checkupdates, and paru.
 
 Fastfetch reads the art from `~/.config/fastfetch/raven.txt`. The battery module reads `/sys/class/power_supply` and refreshes every 30 seconds.
