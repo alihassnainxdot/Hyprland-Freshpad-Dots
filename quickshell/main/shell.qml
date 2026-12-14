@@ -2,6 +2,7 @@ import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Io
 import Quickshell.Services.SystemTray
+import Quickshell.Widgets
 import QtQuick
 
 PanelWindow {
@@ -115,7 +116,7 @@ PanelWindow {
         Item {
             id: trayArea
             visible: SystemTray.items.count > 0
-            width: visible ? trayIcons.implicitWidth + 6 : 0
+            width: visible ? SystemTray.items.count * 19 + 6 : 0
             height: bar.height
             Row {
                 id: trayIcons
@@ -127,23 +128,23 @@ PanelWindow {
                         required property var modelData
                         width: 16
                         height: 16
-                        Image {
+                        IconImage {
                             anchors.fill: parent
                             source: modelData.icon
-                            fillMode: Image.PreserveAspectFit
-                            smooth: true
+                            mipmap: true
                         }
                         MouseArea {
                             anchors.fill: parent
                             acceptedButtons: Qt.LeftButton | Qt.RightButton
                             cursorShape: Qt.PointingHandCursor
                             onClicked: mouse => {
+                                const itemPosition = parent.mapToItem(bar, 0, 0)
                                 if (mouse.button === Qt.RightButton && modelData.hasMenu)
-                                    modelData.display(bar, trayArea.x + parent.x, bar.height)
+                                    modelData.display(bar, Math.round(itemPosition.x), bar.height)
                                 else if (mouse.button === Qt.LeftButton && !modelData.onlyMenu)
                                     modelData.activate()
                                 else if (mouse.button === Qt.LeftButton && modelData.hasMenu)
-                                    modelData.display(bar, trayArea.x + parent.x, bar.height)
+                                    modelData.display(bar, Math.round(itemPosition.x), bar.height)
                             }
                         }
                     }
