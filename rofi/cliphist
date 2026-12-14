@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+for command_name in cliphist rofi wl-copy; do
+    if ! command -v "$command_name" >/dev/null 2>&1; then
+        notify-send "Clipboard history" "Missing dependency: $command_name"
+        exit 1
+    fi
+done
+
+selection="$(cliphist list | rofi -dmenu -i -p Clipboard -display-columns 2)" || exit 0
+[[ -n "$selection" ]] || exit 0
+printf '%s\n' "$selection" | cliphist decode | wl-copy
