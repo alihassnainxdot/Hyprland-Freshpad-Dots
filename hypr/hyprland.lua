@@ -63,6 +63,8 @@ hl.env("HYPRCURSOR_SIZE", "24")
 hl.on("hyprland.start", function()
 	hl.exec_cmd("pgrep -x awww-daemon >/dev/null || (awww-daemon >/dev/null 2>&1 &)")
 	hl.exec_cmd("pgrep -x flameshot >/dev/null || (flameshot >/dev/null 2>&1 &)")
+	hl.exec_cmd("command -v cliphist >/dev/null 2>&1 && command -v wl-paste >/dev/null 2>&1 && wl-paste --type text --watch cliphist store >/dev/null 2>&1 &")
+	hl.exec_cmd("command -v cliphist >/dev/null 2>&1 && command -v wl-paste >/dev/null 2>&1 && wl-paste --type image --watch cliphist store >/dev/null 2>&1 &")
 	hl.exec_cmd("qs --no-duplicate -c main")
 end)
 
@@ -294,6 +296,7 @@ hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 -- Rofi application launcher and wallpaper grid.
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("rofi -show drun -show-icons"))
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("~/.config/quickshell/rofi-wallpaper"))
+hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd("~/.config/rofi/cliphist"))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
 
