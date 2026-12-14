@@ -9,6 +9,7 @@ files() {
 hypr/hyprland.lua|.config/hypr/hyprland.lua
 quickshell/main/shell.qml|.config/quickshell/main/shell.qml
 quickshell/rofi-wallpaper|.config/quickshell/rofi-wallpaper
+rofi/cliphist|.config/rofi/cliphist
 kitty/kitty.conf|.config/kitty/kitty.conf
 fish/config.fish|.config/fish/config.fish
 fastfetch/config.jsonc|.config/fastfetch/config.jsonc
