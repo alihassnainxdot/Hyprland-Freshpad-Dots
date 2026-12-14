@@ -12,14 +12,14 @@ if set -q KITTY_WINDOW_ID
     end
 end
 
-# Kitty-colored username and directory blocks with a font-safe > separator.
+# Agnoster-style colored prompt blocks, adapted for the Kitty palette.
 function fish_prompt
     set_color --bold brwhite --background cyan
     printf ' %s ' (whoami)
 
-    # Use a normal ASCII character so Kitty does not need a powerline font.
-    set_color --bold cyan --background brblack
-    printf ' >'
+    # Powerline transition from the cyan username block into the directory block.
+    set_color cyan --background brblack
+    printf ''
     set_color --bold brwhite --background brblack
     printf ' %s ' (prompt_pwd)
     set_color normal
